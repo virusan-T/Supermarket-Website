@@ -1,0 +1,339 @@
+/* Root Variables (You can modify these for theme changes) */
+:root {
+  --primary-color: #dc2626;
+  --primary-text: #dc2626;
+  --primary-bg: #fef2f2;
+  --primary-hover-bg: #fee2e2;
+  --primary-border: #fecaca;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* General Body Styling */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+/* --- Header Styling --- */
+.header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* --- Navigation container --- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Title Styling --- */
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* --- Links Container --- */
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+/* --- Individual Link Styling --- */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+  border-radius: var(--radius);
+}
+
+.nav-link:hover {
+  background-color: var(--primary-hover-bg);
+}
+
+.nav-link:active {
+  transform: scale(0.98);
+}
+
+/* --- Layout Containers --- */
+.container {
+  max-width: 1000px;
+  margin: 150px auto;
+  padding: 20px;
+  padding-top: 60px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+/* --- Typography --- */
+h2 {
+  text-align: center;
+  color: var(--text-main);
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* --- Form Inputs --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+.search-item {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+input:focus, .search-item:focus {
+  outline: none;
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+/* --- Base Button Resets (Removing global margins that break grids) --- */
+button, 
+.actions button, 
+.actions a button {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  margin: 10px; /* Removed the 10px margin to fix grid alignment */
+}
+
+.edit-button button:hover {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* --- 2. Delete Button (Warning Red) --- */
+.delete-button {
+  background-color: #fff1f2 !important; /* Very light red */
+  color: #e11d48 !important; /* Crimson */
+  border: 1px solid #fecaca !important;
+}
+
+.delete-button:hover {
+  background-color: #ffe4e6 !important;
+  border-color: #fb7185 !important;
+}
+
+/* --- 3. Sell Button (Primary Action) --- */
+.sell-button {
+  background-color: var(--primary-color) !important; /* Bold Red */
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);
+}
+
+.sell-button:hover {
+  background-color: #b91c1c !important; /* Darker Red */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px -1px rgba(220, 38, 38, 0.3);
+}
+
+.sell-button:active {
+  transform: translateY(0);
+}
+
+/* --- Layout for Action Groups --- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Wraps Edit and Delete to stay side-by-side */
+.admin-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-controls a, 
+.admin-controls button {
+  flex: 1;
+}
+
+/* Wraps Quantity Input and Sell Button */
+.sell-section {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.quantity-input {
+  width: 75px !important;
+  height: 42px;
+  text-align: center;
+  font-weight: 700;
+  border: 2px solid var(--border-color) !important;
+  margin: 0 !important;
+}
+
+.quantity-input:focus {
+  border-color: var(--primary-color) !important;
+}
+
+/* --- Grid System & Cards --- */
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+li {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.actions button, .actions a {
+  flex: 1;
+}
+
+/* --- Updated Right Panel (to support the cross) --- */
+.right-panel {
+  position: fixed;
+  top: 25%;           /* Changed from 25% to 0 for a full-height sidebar look */
+  right: 0;
+  width: 400px;
+  height: 75%;
+  background-color: #ffffff; /* Changed to white for a cleaner look */
+  padding: 30px 20px;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow-y: auto;
+  border-left: 1px solid var(--border-color);
+  transition: transform 0.3s ease; /* Smooth sliding effect */
+}
+
+/* --- The Cross Button Style --- */
+.close-panel {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 32px !important;      /* Fixed size */
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+  border: none !important;
+  font-size: 24px !important;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 1001;
+}
+
+.close-panel:hover {
+  color: var(--primary-color) !important;
+  background-color: var(--primary-bg) !important;
+  border-radius: 50%;
+  transform: rotate(90deg); /* Modern spinning effect on hover */
+}
+
+/* Ensure the heading doesn't collide with the button */
+.right-panel h3 {
+  margin-top: 5px;
+  padding-right: 40px; 
+  color: var(--primary-color);
+  border-bottom: 2px dashed var(--primary-border);
+  padding-bottom: 10px;
+}
+
+/* Table styling for sold items */
+.right-panel table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.right-panel th,
+.right-panel td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.right-panel th {
+  background-color: #f1f1f1;
+  font-weight: bold;
+}
+
+.right-panel td {
+  font-size: 0.9rem;
+}
+
+.right-panel tr:last-child td {
+  border-bottom: none;
+}
+
+
